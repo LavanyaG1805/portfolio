@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #5b87c7;
+  --accent-soft: #73a3de;
+  --accent-glow: #9dc0ea;
+  --warm: #e8955a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor scrolling for fixed navbar */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  background-color: #0d0f14;
+  color: #d8dae0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0d0f14; }
+::-webkit-scrollbar-thumb { background: #232733; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@layer utilities {
+  .card-warm {
+    background: linear-gradient(145deg, #161922, #12141b);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, transparent), transparent 55%, color-mix(in srgb, var(--warm) 25%, transparent));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .glow-border:hover::before { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+@keyframes aurora {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(20px,-15px) scale(1.05); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #fff;
+}
+
+.font-display { font-family: 'Poppins', sans-serif; }
+
+/* Visible focus ring for keyboard navigation (accessibility) */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
